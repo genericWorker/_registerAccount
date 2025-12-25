@@ -1,42 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Account Registration</title>
-<link rel="stylesheet" type="text/css" href="register.css">
-<script type="text/javascript" src="register.js"></script>
-</head>
-
+    <meta charset="UTF-8">
+    <title>Account Registration</title>
+    <link rel="stylesheet" type="text/css" href="register.css">
+    <script type="text/javascript" src="register.js" defer></script>
+    </head>
 <body>
 <main>
     <h1>Register for an Account</h1>
-    <form action="register_account.html" method="get"
-        name="registration_form" id="registration_form">
+    <form action="register_account.html" id="registration_form" name="registration_form" method="get">
     
+    <div class="form-row">
         <label for="email_address">E-Mail:</label>
+        <div class="input-group">
             <input type="text" name="email_address" id="email_address">
-            <span>*</span><br>
+            <span id="email_error"></span>
+        </div>
+    </div>
+
+    <div class="form-row">
         <label for="phone">Mobile Phone:</label>
+        <div class="input-group">
             <input type="text" name="phone" id="phone">
-            <span>*</span><br>
+            <span id="phone_error"></span>
+        </div>
+    </div>
+
+    <div class="form-row">
         <label for="country">Country:</label>
+        <div class="input-group">
             <select name="country" id="country">
-            	<option value="">Select an option</option>
+                <option value="">Select an option</option>
                 <option>USA</option>
                 <option>Canada</option>
                 <option>Mexico</option>
             </select>
-            <span>*</span><br>
-        <label>Contact me by:</label>         
-            <input type="radio" name="contact" id="text" value="text" checked>Text
-            <input type="radio" name="contact" id="email" value="email">Email
-            <input type="radio" name="contact" id="none" value="none">Don't contact me
-        <br>
+            <span id="country_error"></span>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label>Contact me by:</label>
+        <div class="options-group">
+          <input type="radio" name="contact" id="contact_text" value="text">
+          <label for="contact_text" class="radio_label">Text</label>
+            <input type="radio" name="contact" id="contact_email" value="email">
+            <label for="contact_email" class="radio_label">Email</label>
+            <input type="radio" name="contact" id="none" value="none">
+            <label for="none" class="option_label">None</label>
+        </div>
+    </div>
+
+    <div class="form-row">
         <label>Terms of Service:</label>
-            <input type="checkbox" name="terms" id="terms" value="yes">I accept
-            <span>*</span><br>
-		
+        <div class="options-group">
+            <input type="checkbox" name="terms" id="terms" value="yes">
+            <label for="terms" class="option_label">Accept Terms</label>
+            <span id="terms_error"></span>
+        </div>
+    </div>
+
+    <div class="button-group">
         <input type="button" id="register" value="Register">
         <input type="button" id="reset_form" value="Reset">
-    </form>
+    </div>
+</form>
 </main>
+</body>
 </html>
