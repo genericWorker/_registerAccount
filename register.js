@@ -1,18 +1,26 @@
 "use strict";
-var $ = function(id) { return document.getElementById(id); };
 
-var processEntries = function() {
-    var isValid = true;
+// Helper function using const
+const $ = (id) => document.getElementById(id);
+
+const processEntries = () => {
+    let isValid = true;
     
-    // 1. Get values using the exact IDs in your HTML
-    var email = $("email_address").value;
-    var phone = $("phone").value;
-    var country = $("country").value;
-    var terms = $("terms").checked; 
+    // 1. Get values and trim whitespace
+    const email = $("email_address").value.trim();
+    const phone = $("phone").value.trim();
+    const country = $("country").value;
+    const terms = $("terms").checked; 
+
+    // Regular Expression for email validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     // 2. Validate Email
     if (email === "") {
         $("email_error").textContent = "This field is required.";
+        isValid = false;
+    } else if (!emailPattern.test(email)) {
+        $("email_error").textContent = "Please enter a valid email address.";
         isValid = false;
     } else {
         $("email_error").textContent = "";    
@@ -34,21 +42,21 @@ var processEntries = function() {
         $("country_error").textContent = "";  
     }
     
-    // 5. Validate Terms - Checking "terms_check" and updating "terms_error"
-    if (terms === false) {
+    // 5. Validate Terms
+    if (!terms) {
         $("terms_error").textContent = "This box must be checked.";
         isValid = false;
     } else {
         $("terms_error").textContent = "";    
     }
     
-    // 6. If all fields pass, submit the form
-    if (isValid === true) {
+    // 6. Submit the form
+    if (isValid) {
         $("registration_form").submit();
     }
 };
 
-var resetForm = function() {
+const resetForm = () => {
     $("registration_form").reset();
     
     // Clear all error messages
@@ -60,7 +68,7 @@ var resetForm = function() {
     $("email_address").focus();
 };
 
-window.onload = function() {
+window.onload = () => {
     $("register").onclick = processEntries;
     $("reset_form").onclick = resetForm;    
     $("email_address").focus();
