@@ -1,7 +1,7 @@
 "use strict";
 
 $(document).ready(() => {
-    // Regular Expression for basic email validation
+    // Regular Expression for email validation
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     /**
@@ -10,13 +10,16 @@ $(document).ready(() => {
     const processEntries = () => {
         let isValid = true;
 
-        // Get values and trim whitespace from text inputs
+        // 1. Get values and trim whitespace from text inputs
         const email = $("#email_address").val().trim();
         const phone = $("#phone").val().trim();
         const country = $("#country").val();
         const terms = $("#terms").is(":checked");
+        
+        // Get the value of the selected radio button
+        const contactMethod = $("input[name='contact']:checked").val();
 
-        // 1. Validate Email
+        // 2. Validate Email
         if (email === "") {
             $("#email_error").text("This field is required.");
             isValid = false;
@@ -27,7 +30,7 @@ $(document).ready(() => {
             $("#email_error").text("");
         }
 
-        // 2. Validate Phone
+        // 3. Validate Phone
         if (phone === "") {
             $("#phone_error").text("This field is required.");
             isValid = false;
@@ -35,7 +38,7 @@ $(document).ready(() => {
             $("#phone_error").text("");
         }
 
-        // 3. Validate Country
+        // 4. Validate Country
         if (country === "") {
             $("#country_error").text("Please select a country.");
             isValid = false;
@@ -43,7 +46,16 @@ $(document).ready(() => {
             $("#country_error").text("");
         }
 
-        // 4. Validate Terms
+        // 5. Validate Contact Method
+        // Because 'Text' is checked by default in HTML, this usually stays valid.
+        if (contactMethod === undefined) {
+            $("#contact_error").text("Please select a contact method.");
+            isValid = false;
+        } else {
+            $("#contact_error").text("");
+        }
+
+        // 6. Validate Terms
         if (!terms) {
             $("#terms_error").text("This box must be checked.");
             isValid = false;
@@ -51,7 +63,7 @@ $(document).ready(() => {
             $("#terms_error").text("");
         }
 
-        // 5. Submit the form if all fields pass
+        // 7. Submit the form if all fields pass
         if (isValid) {
             $("#registration_form").submit();
         }
@@ -61,14 +73,11 @@ $(document).ready(() => {
      * Resets the form and clears error messages
      */
     const resetForm = () => {
-        // Use [0] to access the native DOM element to use the reset() method
+        // Resets text, dropdowns, and returns radio buttons to HTML defaults
         $("#registration_form")[0].reset();
         
-        // Clear all error message spans
-        $("#email_error").text("");
-        $("#phone_error").text("");
-        $("#country_error").text("");
-        $("#terms_error").text("");
+        // Grouped selector clears all error messages at once
+        $("#email_error, #phone_error, #country_error, #contact_error, #terms_error").text("");
 
         // Move focus back to the first field
         $("#email_address").focus();
